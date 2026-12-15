@@ -22,8 +22,9 @@ def muon_thiet_bi(ma_tb, ma_sv, so_ngay):
     if tb is None or tb["nguoi_muon"] is not None:
         return False
 
-    pass
-
+    tb["nguoi_muon"] = ma_sv
+    tb["so_ngay"] = so_ngay
+    return True
 
 def xem_dang_muon():
     pass
@@ -35,3 +36,4 @@ def tra_thiet_bi(ma_tb, so_ngay_giu):
 
 if __name__ == "__main__":
     print("Quản lý thiết bị phòng Lab")
+        
