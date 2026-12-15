@@ -1,4 +1,4 @@
-MUC_PHAT = 5000  # 1000 * (5)
+MUC_PHAT = 5000
 
 thiet_bi = [
     {"ma": "TB01", "ten": "Máy chiếu", "nguoi_muon": None, "so_ngay": 0},
@@ -7,9 +7,24 @@ thiet_bi = [
 ]
 
 
-def muon_thiet_bi(ma_tb, ma_sv, so_ngay):
-    pass
+def _tim_thiet_bi(ma_tb):
+    for tb in thiet_bi:
+        if tb["ma"] == ma_tb:
+            return tb
+    return None
 
+
+def muon_thiet_bi(ma_tb, ma_sv, so_ngay):
+    if not ma_tb or not ma_sv or so_ngay <= 0:
+        return False
+
+    tb = _tim_thiet_bi(ma_tb)
+    if tb is None or tb["nguoi_muon"] is not None:
+        return False
+
+    tb["nguoi_muon"] = ma_sv
+    tb["so_ngay"] = so_ngay
+    return True
 
 def xem_dang_muon():
     pass
@@ -21,3 +36,4 @@ def tra_thiet_bi(ma_tb, so_ngay_giu):
 
 if __name__ == "__main__":
     print("Quản lý thiết bị phòng Lab")
+        
