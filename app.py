@@ -1,4 +1,4 @@
-MUC_PHAT = 5000  # 1000 * (5)
+MUC_PHAT = 5000
 
 thiet_bi = [
     {"ma": "TB01", "ten": "Máy chiếu", "nguoi_muon": None, "so_ngay": 0},
@@ -7,7 +7,21 @@ thiet_bi = [
 ]
 
 
+def _tim_thiet_bi(ma_tb):
+    for tb in thiet_bi:
+        if tb["ma"] == ma_tb:
+            return tb
+    return None
+
+
 def muon_thiet_bi(ma_tb, ma_sv, so_ngay):
+    if not ma_tb or not ma_sv or so_ngay <= 0:
+        return False
+
+    tb = _tim_thiet_bi(ma_tb)
+    if tb is None or tb["nguoi_muon"] is not None:
+        return False
+
     pass
 
 
